@@ -366,6 +366,31 @@ footer h4{margin:0 0 12px;font-size:13px;letter-spacing:.14em;text-transform:upp
 .fund{padding-right:120px}
 .fund .cop-lhdn{position:absolute;top:50%;right:20px;width:86px;height:86px;transform:translateY(-50%);pointer-events:none}
 @media (max-width:600px){.fund{padding-right:20px}.fund .ftop{padding-right:88px}.fund .cop-lhdn{top:8px;right:8px;width:78px;height:78px;transform:none}}
+/* Statistik kutipan (blok tambahan) */
+.ks{margin:0 0 28px;color:#fff;display:grid;gap:14px}
+.ks[hidden]{display:none}
+.ks h2{font-size:22px;margin:0}
+.ks-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.ks-card{border-radius:14px;padding:18px 20px;border:1px solid #E9D07A;color:#14241D}
+.ks-card b{display:block;font:800 26px var(--head)}
+.ks-i{background:linear-gradient(135deg,#8A6A12 0%,#D4AF37 45%,#F6E3A1 70%,#B8901F 100%)}
+.ks-k{background:linear-gradient(135deg,#05382A 0%,#0F7A52 45%,#2FBF87 75%,#0B5C40 100%)}
+.ks-n{background:linear-gradient(135deg,#C9D1D4 0%,#EEF1F2 45%,#FFFFFF 72%,#D5DCDF 100%)}
+.ks-card.ks-k{color:#fff;box-shadow:0 0 16px rgba(46,229,157,.55)}
+.ks-filter{display:flex;flex-wrap:wrap;gap:8px}
+.ks-filter button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #D4AF37;background:transparent;color:#fff;font:700 15px var(--body);cursor:pointer}
+.ks-filter button[aria-pressed="true"]{background:linear-gradient(135deg,#D4AF37,#F6E3A1,#B8901F);color:#1B2830}
+.ks-row{display:flex;flex-wrap:wrap;gap:14px}
+.ks-box{background:#222F38;border:1px solid rgba(212,175,55,.5);border-radius:14px;padding:18px}
+.ks-trend{flex:999 1 460px;min-width:0}
+.ks-pie{flex:1 1 240px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ks h3{font-size:18px;margin:0 0 12px;color:#fff}
+.ks-bars{display:flex;gap:10px;align-items:flex-end;overflow-x:auto}
+.ks-col{flex:1 0 54px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:230px;font-size:13px}
+.ks-stack{width:70%;display:flex;flex-direction:column;gap:2px}
+.ks-donut{width:170px;height:170px;border-radius:50%;box-shadow:0 0 18px rgba(46,229,157,.35);-webkit-mask:radial-gradient(circle,transparent 52px,#000 53px);mask:radial-gradient(circle,transparent 52px,#000 53px)}
+.ks-leg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:14px}
+.ks-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
 </style>
 </head>
 <body>
@@ -417,6 +442,7 @@ footer h4{margin:0 0 12px;font-size:13px;letter-spacing:.14em;text-transform:upp
       <div class="fmeta"><span id="fundPct"></span><div class="fcta"><span class="fnote" id="fundNote"></span><a class="btn primary" href="#qr" data-en="Contribute now">Berwakaf sekarang</a></div></div>
       <img class="cop-lhdn" src="img/cop-lhdn-masjid-u12.png" width="86" height="86" alt="Cop pengecualian cukai LHDN, rujukan LHDN.AG.600-20/4/11.0003, sah 1 Mei 2026 hingga 30 April 2031, Masjid U12" loading="lazy">
     </section>
+    <div class="ks" id="ks" hidden></div>
     <p class="eyebrow" data-en="Proposed Construction">Cadangan Pembinaan</p>
     <h1>Masjid <span>U12</span> Cahaya Alam</h1>
     <p class="tagline" data-en="Building the House of Allah, Uniting the Ummah">Membina Rumah Allah, Menyatukan Ummah</p>
@@ -762,6 +788,41 @@ function renderFund(){
   bar.setAttribute("aria-valuenow", String(Math.round(p)));
   requestAnimationFrame(function(){ fill.style.width = Math.max(p, 1.5) + "%"; });
 }
+/* Statistik kutipan bulanan. Isi satu baris bagi setiap bulan:
+   ["Nov 2026", "Nov 2026", individu, korporat, ngo]   (label BM, label EN, RM)
+   Blok statistik kekal TERSEMBUNYI selagi senarai kosong atau jumlahnya tidak sama dengan KUTIPAN. */
+var BULANAN = [
+];
+var KS_PILIH = -1;
+function renderStats(){
+  var box = document.getElementById("ks"), en = LANG === "en";
+  var tot = [0,0,0];
+  BULANAN.forEach(function(m){ for(var i=0;i<3;i++) tot[i] += m[i+2]; });
+  var all = tot[0]+tot[1]+tot[2];
+  box.hidden = !(all > 0 && Math.abs(all - KUTIPAN) < 0.005);
+  if(box.hidden){ if(all > 0) console.warn("Statistik disembunyikan: jumlah bulanan " + all.toFixed(2) + " tidak sama dengan KUTIPAN " + KUTIPAN); return; }
+  var names = en ? ["Individuals","Corporate","NGOs"] : ["Individu","Korporat","NGO"], cls = ["ks-i","ks-k","ks-n"];
+  var show = [0,1,2].filter(function(i){ return KS_PILIH < 0 || KS_PILIH === i; });
+  var max = Math.max.apply(null, BULANAN.map(function(m){ return show.reduce(function(a,i){ return a+m[i+2]; },0); })) || 1;
+  var h = "<h2>" + (en ? "Contribution statistics" : "Statistik kutipan") + "</h2><div class='ks-cards'>";
+  tot.forEach(function(v,i){ h += "<div class='ks-card "+cls[i]+"'>"+names[i]+"<b>"+fmt(v)+"</b>"+(v/all*100).toFixed(1)+"% "+(en?"of total":"daripada kutipan")+"</div>"; });
+  h += "</div><div class='ks-filter'>";
+  [en?"All":"Semua"].concat(names).forEach(function(n,j){ h += "<button type='button' data-ks='"+(j-1)+"' aria-pressed='"+(KS_PILIH===j-1)+"'>"+n+"</button>"; });
+  h += "</div><div class='ks-row'><div class='ks-box ks-trend'><h3>"+(en?"Monthly trend (RM)":"Trend bulanan (RM)")+"</h3><div class='ks-bars'>";
+  BULANAN.forEach(function(m){
+    var sum = show.reduce(function(a,i){ return a+m[i+2]; },0);
+    h += "<div class='ks-col'><span>"+Math.round(sum).toLocaleString("en-MY")+"</span><div class='ks-stack'>";
+    show.slice().reverse().forEach(function(i){ h += "<div class='"+cls[i]+"' style='height:"+(m[i+2]/max*170)+"px'></div>"; });
+    h += "</div><span>"+m[en?1:0]+"</span></div>";
+  });
+  var a = tot[0]/all*100, b = a + tot[1]/all*100;
+  h += "</div></div><div class='ks-box ks-pie'><h3>"+(en?"By source":"Pecahan sumber")+"</h3><div class='ks-donut' aria-hidden='true' style='background:conic-gradient(#D4AF37 0 "+a+"%,#0F7A52 "+a+"% "+b+"%,#EEF1F2 "+b+"% 100%)'></div><div class='ks-leg'>";
+  tot.forEach(function(v,i){ h += "<span><i class='"+cls[i]+"'></i>"+names[i]+" "+(v/all*100).toFixed(1)+"%</span>"; });
+  box.innerHTML = h + "</div></div></div>";
+  box.querySelectorAll("[data-ks]").forEach(function(btn){
+    btn.addEventListener("click", function(){ KS_PILIH = +btn.getAttribute("data-ks"); renderStats(); box.querySelector("[data-ks='"+KS_PILIH+"']").focus(); });
+  });
+}
 function renderCost(){
   var body = document.getElementById("costBody");
   body.textContent = "";
@@ -806,7 +867,7 @@ function applyLang(l){
   document.querySelectorAll(".lang button").forEach(function(b){
     b.setAttribute("aria-pressed", b.getAttribute("data-lang") === LANG ? "true" : "false");
   });
-  renderCost(); renderFund();
+  renderCost(); renderFund(); renderStats();
   var lbCap = document.getElementById("lbCap"), lbImg = document.getElementById("lbImg");
   if(document.getElementById("lb").open){ lbCap.textContent = lbImg.alt; }
 }
