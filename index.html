@@ -260,6 +260,8 @@ dialog .close{position:absolute;top:8px;right:8px;min-height:48px;min-width:48px
 .pay .info .acct{font-family:var(--head);font-size:clamp(20px,2.8vw,26px);letter-spacing:.06em;color:var(--gold-bright)}
 .pay .info ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .pay .info li{color:#E6F0ED}
+.pay .info a.resit{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;background:var(--gold-bright);color:var(--ink);font:700 14px var(--head);text-decoration:none}
+.pay .info a.resit:hover{background:#E2BE4D}
 .pay .info a{font-weight:800;font-size:19px;color:#fff;text-decoration-color:var(--gold-bright)}
 .pay .taxnote{margin:0 0 18px;padding:14px 16px;border-radius:10px;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.6);color:var(--slate);font-size:15px}
 .pay .taxnote b:first-child{display:block;font-family:var(--head);margin-bottom:4px}
@@ -376,7 +378,8 @@ footer h4{margin:0 0 12px;font-size:13px;letter-spacing:.14em;text-transform:upp
 .ks .ks-more::after{content:" \25BE"}
 .ks details[open] .ks-more::after{content:" \25B4"}
 .ks-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
-.ks-body{display:grid;gap:8px;padding-top:8px}
+.ks{min-width:0}
+.ks-body{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding-top:8px}
 .ks .ks-demo{margin:0;padding:6px 10px;border-radius:8px;background:#FFF4D6;color:#6B4A00;font-weight:700;font-size:12px;text-align:center}
 .ks-cards,.ks-filter,.ks-row{display:flex;flex-wrap:wrap;gap:8px}
 .ks-card{flex:1 1 150px;border:1px solid #E9D07A;border-radius:10px;padding:8px 12px;font-size:12px;line-height:1.4;color:#14241D}
@@ -389,7 +392,7 @@ footer h4{margin:0 0 12px;font-size:13px;letter-spacing:.14em;text-transform:upp
 .ks-filter button[aria-pressed="true"]{background:linear-gradient(135deg,#D4AF37,#F6E3A1,#B8901F);color:#1B2830}
 .ks-box{border:1px solid rgba(212,175,55,.5);border-radius:10px;padding:10px;font-size:11px;line-height:1.4}
 .ks-box .ks-h{display:block;font:700 13px var(--head);margin-bottom:4px}
-.ks-trend{flex:999 1 320px;min-width:0}
+.ks-trend{flex:999 1 320px;min-width:0;overflow-x:auto}
 .ks-pie{flex:1 1 150px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .ks-plot{display:flex;gap:4px;margin-top:20px;height:90px}
 .ks-ylab{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;color:#E9D7A0}
@@ -401,7 +404,9 @@ footer h4{margin:0 0 12px;font-size:13px;letter-spacing:.14em;text-transform:upp
 .ks-col{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
 .ks-col .ks-v{margin-bottom:2px;color:#D8D2BD}
 .ks-col .ks-m{position:absolute;top:100%;margin-top:3px;white-space:nowrap;color:#D8D2BD}
-.ks-stack{width:20px;display:flex;flex-direction:column}
+.ks-col{flex:1;min-width:0}
+.ks-stack{width:70%;max-width:20px;display:flex;flex-direction:column}
+.ks-plot{min-width:430px;padding-bottom:0}
 .ks-xlab{text-align:center;margin-top:22px;color:#E9D7A0}
 .ks-donut{width:76px;height:76px;border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 22px,#000 23px);mask:radial-gradient(circle,transparent 22px,#000 23px)}
 </style>
@@ -654,6 +659,7 @@ footer h4{margin:0 0 12px;font-size:13px;letter-spacing:.14em;text-transform:upp
             <ul>
               <li><a href="tel:+60172208466">017-220 8466</a> (Capt. Maghzan)</li>
               <li><a href="tel:+60122569239">012-256 9239</a> (Hj. Fakhruddin)</li>
+              <li><a class="resit" href="https://wa.me/60122569239?text=Assalamualaikum%20Hj.%20Fakhruddin%2C%20saya%20ingin%20memohon%20resit%20sumbangan%20wakaf%20Masjid%20U12.%0A%0ANama%20penuh%20/%20syarikat%3A%0ANo.%20KP%20/%20No.%20pendaftaran%20syarikat%3A%0AAlamat%3A%0AJumlah%20sumbangan%20%28RM%29%3A%0ATarikh%20transaksi%3A%0A%0ASaya%20sertakan%20bukti%20transaksi." data-en-href="https://wa.me/60122569239?text=Assalamualaikum%20Hj.%20Fakhruddin%2C%20I%20would%20like%20to%20request%20a%20receipt%20for%20my%20waqf%20contribution%20to%20Masjid%20U12.%0A%0AFull%20name%20/%20company%3A%0AIC%20no.%20/%20company%20registration%20no.%3A%0AAddress%3A%0AAmount%20%28RM%29%3A%0ATransaction%20date%3A%0A%0AI%20attach%20the%20proof%20of%20transaction." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 18.7z"/></svg><span data-en="Request receipt (WhatsApp)">Mohon resit (WhatsApp)</span></a></li>
             </ul>
           </div>
         </div>
@@ -802,18 +808,24 @@ function renderFund(){
   requestAnimationFrame(function(){ fill.style.width = Math.max(p, 1.5) + "%"; });
 }
 /* Statistik kutipan bulanan. Isi satu baris bagi setiap bulan:
-   ["Nov 2026", "Nov 2026", individu, korporat, ngo]   (label BM, label EN, RM)
+   ["Nov 2026", "Nov 2026", individu, korporat/NGO, kerajaan]   (label BM, label EN, RM)
    Blok statistik kekal TERSEMBUNYI selagi senarai kosong atau jumlahnya tidak sama dengan KUTIPAN. */
 var BULANAN = [
 ];
 /* DATA CONTOH untuk semak reka bentuk sahaja (bukan angka sebenar).
    Hanya dipaparkan jika alamat laman diakhiri ?contoh=1 dan BULANAN masih kosong. */
 var CONTOH = [
-  ["Jul 2026","Jul 2026",2500,1000,500],
-  ["Ogos 2026","Aug 2026",3000,1000,500],
-  ["Sep 2026","Sep 2026",4000,1500,500],
-  ["Okt 2026","Oct 2026",4800,1500,1200],
-  ["Nov 2026","Nov 2026",5200,2000,800],
+  ["Jan 2026","Jan 2026",800,300,100],
+  ["Feb 2026","Feb 2026",900,300,100],
+  ["Mac 2026","Mar 2026",1100,400,200],
+  ["Apr 2026","Apr 2026",1200,500,200],
+  ["Mei 2026","May 2026",1400,500,200],
+  ["Jun 2026","Jun 2026",1600,600,300],
+  ["Jul 2026","Jul 2026",1800,700,300],
+  ["Ogos 2026","Aug 2026",2000,800,400],
+  ["Sep 2026","Sep 2026",2300,900,400],
+  ["Okt 2026","Oct 2026",2900,1000,600],
+  ["Nov 2026","Nov 2026",3500,1000,700],
   ["Dis 2026","Dec 2026",1842.64,1000,500]
 ];
 var KS_CONTOH = !BULANAN.length && /[?&]contoh=1(&|$)/.test(location.search);
@@ -830,7 +842,7 @@ function renderStats(){
   var all = tot[0]+tot[1]+tot[2];
   box.hidden = !(all > 0 && Math.abs(all - KUTIPAN) < 0.005);
   if(box.hidden){ ksCop(); if(all > 0) console.warn("Statistik disembunyikan: jumlah bulanan " + all.toFixed(2) + " tidak sama dengan KUTIPAN " + KUTIPAN); return; }
-  var names = en ? ["Individuals","Corporate","NGOs"] : ["Individu","Korporat","NGO"], cls = ["ks-i","ks-k","ks-n"];
+  var names = en ? ["Individuals","Corporate / NGO","Government"] : ["Individu","Korporat / NGO","Kerajaan"], cls = ["ks-i","ks-k","ks-n"];
   var ada = [0,1,2].filter(function(i){ return tot[i] > 0; });
   if(ada.indexOf(KS_PILIH) < 0) KS_PILIH = -1;
   var show = ada.filter(function(i){ return KS_PILIH < 0 || KS_PILIH === i; });
@@ -849,7 +861,7 @@ function renderStats(){
     [-1].concat(ada).forEach(function(i){ h += "<button type='button' data-ks='"+i+"' aria-pressed='"+(KS_PILIH===i)+"'>"+(i<0?(en?"All":"Semua"):names[i])+"</button>"; });
     h += "</div>";
   }
-  h += "<div class='ks-row'><div class='ks-box ks-trend'><span class='ks-h'>"+(en?"Monthly trend":"Trend bulanan")+"</span><div class='ks-plot'><div class='ks-ylab'>"+(en?"Amount (RM)":"Jumlah (RM)")+"</div><div class='ks-ticks'>";
+  h += "<div class='ks-row'><div class='ks-box ks-trend'><span class='ks-h'>"+(en?"Contribution statistics":"Statistik kutipan")+"</span><div class='ks-plot'><div class='ks-ylab'>"+(en?"Amount (RM)":"Jumlah (RM)")+"</div><div class='ks-ticks'>";
   for(var t=0;t<=4;t++) h += "<span style='bottom:"+(t*25)+"%'>"+k(step*t)+"</span>";
   h += "</div><div class='ks-area'>";
   for(t=1;t<=4;t++) h += "<i class='ks-grid' style='bottom:"+(t*25)+"%'></i>";
@@ -891,7 +903,7 @@ function renderCost(){
   document.getElementById("costTotal").textContent = fmt(JUMLAH);
 }
 
-var ATTRS = [["alt","data-en-alt"],["aria-label","data-en-aria"],["data-cap","data-en-cap"]];
+var ATTRS = [["href","data-en-href"],["alt","data-en-alt"],["aria-label","data-en-aria"],["data-cap","data-en-cap"]];
 
 function applyLang(l){
   LANG = (l === "en") ? "en" : "ms";
