@@ -366,32 +366,44 @@ footer h4{margin:0 0 12px;font-size:13px;letter-spacing:.14em;text-transform:upp
 .fund{padding-right:120px}
 .fund .cop-lhdn{position:absolute;top:50%;right:20px;width:86px;height:86px;transform:translateY(-50%);pointer-events:none}
 @media (max-width:600px){.fund{padding-right:20px}.fund .ftop{padding-right:88px}.fund .cop-lhdn{top:8px;right:8px;width:78px;height:78px;transform:none}}
-/* Statistik kutipan (blok tambahan) */
-.ks{margin:0 0 28px;color:#fff;display:grid;gap:14px}
+/* Statistik kutipan (blok sokongan dalam kad Kutipan terkini) */
+.ks{margin-top:12px;border-top:1px solid rgba(255,255,255,.14);color:#fff}
 .ks[hidden]{display:none}
-.ks-demo{margin:0;padding:10px 14px;border-radius:10px;background:#FFF4D6;color:#6B4A00;font-weight:700;text-align:center}
-.ks h2{font-size:22px;margin:0}
-.ks-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.ks-card{border-radius:14px;padding:18px 20px;border:1px solid #E9D07A;color:#14241D}
-.ks-card b{display:block;font:800 26px var(--head)}
+@media (min-width:601px){.fund .ks{margin-right:-100px}.fund .cop-lhdn{top:var(--cop-top,50%)}}
+.ks summary{list-style:none;cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-top:6px;font-size:13px;color:#D8D2BD}
+.ks summary::-webkit-details-marker{display:none}
+.ks .ks-more{margin-left:auto;color:#E9D7A0;font-weight:700}
+.ks .ks-more::after{content:" \25BE"}
+.ks details[open] .ks-more::after{content:" \25B4"}
+.ks-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.ks-body{display:grid;gap:8px;padding-top:8px}
+.ks .ks-demo{margin:0;padding:6px 10px;border-radius:8px;background:#FFF4D6;color:#6B4A00;font-weight:700;font-size:12px;text-align:center}
+.ks-cards,.ks-filter,.ks-row{display:flex;flex-wrap:wrap;gap:8px}
+.ks-card{flex:1 1 150px;border:1px solid #E9D07A;border-radius:10px;padding:8px 12px;font-size:12px;line-height:1.4;color:#14241D}
+.ks-card b{display:block;font:800 17px var(--head)}
 .ks-i{background:linear-gradient(135deg,#8A6A12 0%,#D4AF37 45%,#F6E3A1 70%,#B8901F 100%)}
 .ks-k{background:linear-gradient(135deg,#05382A 0%,#0F7A52 45%,#2FBF87 75%,#0B5C40 100%)}
 .ks-n{background:linear-gradient(135deg,#C9D1D4 0%,#EEF1F2 45%,#FFFFFF 72%,#D5DCDF 100%)}
-.ks-card.ks-k{color:#fff;box-shadow:0 0 16px rgba(46,229,157,.55)}
-.ks-filter{display:flex;flex-wrap:wrap;gap:8px}
-.ks-filter button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #D4AF37;background:transparent;color:#fff;font:700 15px var(--body);cursor:pointer}
+.ks-card.ks-k{color:#fff;box-shadow:0 0 10px rgba(46,229,157,.5)}
+.ks-filter button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #D4AF37;background:transparent;color:#fff;font:700 12px var(--body);cursor:pointer}
 .ks-filter button[aria-pressed="true"]{background:linear-gradient(135deg,#D4AF37,#F6E3A1,#B8901F);color:#1B2830}
-.ks-row{display:flex;flex-wrap:wrap;gap:14px}
-.ks-box{background:#222F38;border:1px solid rgba(212,175,55,.5);border-radius:14px;padding:18px}
-.ks-trend{flex:999 1 460px;min-width:0}
-.ks-pie{flex:1 1 240px;display:flex;flex-direction:column;align-items:center;gap:14px}
-.ks h3{font-size:18px;margin:0 0 12px;color:#fff}
-.ks-bars{display:flex;gap:10px;align-items:flex-end;overflow-x:auto}
-.ks-col{flex:1 0 54px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:230px;font-size:13px}
-.ks-stack{width:70%;display:flex;flex-direction:column;gap:2px}
-.ks-donut{width:170px;height:170px;border-radius:50%;box-shadow:0 0 18px rgba(46,229,157,.35);-webkit-mask:radial-gradient(circle,transparent 52px,#000 53px);mask:radial-gradient(circle,transparent 52px,#000 53px)}
-.ks-leg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:14px}
-.ks-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.ks-box{border:1px solid rgba(212,175,55,.5);border-radius:10px;padding:10px;font-size:11px;line-height:1.4}
+.ks-box .ks-h{display:block;font:700 13px var(--head);margin-bottom:4px}
+.ks-trend{flex:999 1 320px;min-width:0}
+.ks-pie{flex:1 1 150px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.ks-plot{display:flex;gap:4px;margin-top:20px;height:90px}
+.ks-ylab{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;color:#E9D7A0}
+.ks-ticks{position:relative;width:34px;text-align:right;color:#D8D2BD}
+.ks-ticks span{position:absolute;right:2px;transform:translateY(50%)}
+.ks-area{position:relative;flex:1;min-width:0;border-left:1px solid #D8D2BD;border-bottom:1px solid #D8D2BD}
+.ks-grid{position:absolute;left:0;right:0;height:1px;background:rgba(255,255,255,.14)}
+.ks-cols{position:relative;display:flex;justify-content:space-around;height:100%}
+.ks-col{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.ks-col .ks-v{margin-bottom:2px;color:#D8D2BD}
+.ks-col .ks-m{position:absolute;top:100%;margin-top:3px;white-space:nowrap;color:#D8D2BD}
+.ks-stack{width:20px;display:flex;flex-direction:column}
+.ks-xlab{text-align:center;margin-top:22px;color:#E9D7A0}
+.ks-donut{width:76px;height:76px;border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 22px,#000 23px);mask:radial-gradient(circle,transparent 22px,#000 23px)}
 </style>
 </head>
 <body>
@@ -442,8 +454,8 @@ footer h4{margin:0 0 12px;font-size:13px;letter-spacing:.14em;text-transform:upp
       <div class="ftrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="fundBar"><i id="fundFill"></i></div>
       <div class="fmeta"><span id="fundPct"></span><div class="fcta"><span class="fnote" id="fundNote"></span><a class="btn primary" href="#qr" data-en="Contribute now">Berwakaf sekarang</a></div></div>
       <img class="cop-lhdn" src="img/cop-lhdn-masjid-u12.png" width="86" height="86" alt="Cop pengecualian cukai LHDN, rujukan LHDN.AG.600-20/4/11.0003, sah 1 Mei 2026 hingga 30 April 2031, Masjid U12" loading="lazy">
+      <div class="ks" id="ks" hidden></div>
     </section>
-    <div class="ks" id="ks" hidden></div>
     <p class="eyebrow" data-en="Proposed Construction">Cadangan Pembinaan</p>
     <h1>Masjid <span>U12</span> Cahaya Alam</h1>
     <p class="tagline" data-en="Building the House of Allah, Uniting the Ummah">Membina Rumah Allah, Menyatukan Ummah</p>
@@ -805,38 +817,58 @@ var CONTOH = [
   ["Dis 2026","Dec 2026",1842.64,1000,500]
 ];
 var KS_CONTOH = !BULANAN.length && /[?&]contoh=1(&|$)/.test(location.search);
-var KS_PILIH = -1;
+var KS_PILIH = -1, KS_BUKA = false;
+function ksCop(){
+  var f = document.getElementById("kutipan"), k = document.getElementById("ks");
+  if(k.hidden) f.style.removeProperty("--cop-top"); else f.style.setProperty("--cop-top", (k.offsetTop / 2) + "px");
+}
+window.addEventListener("resize", ksCop);
 function renderStats(){
   var box = document.getElementById("ks"), en = LANG === "en";
-  var tot = [0,0,0];
-  var DATA = KS_CONTOH ? CONTOH : BULANAN;
+  var DATA = KS_CONTOH ? CONTOH : BULANAN, tot = [0,0,0];
   DATA.forEach(function(m){ for(var i=0;i<3;i++) tot[i] += m[i+2]; });
   var all = tot[0]+tot[1]+tot[2];
   box.hidden = !(all > 0 && Math.abs(all - KUTIPAN) < 0.005);
-  if(box.hidden){ if(all > 0) console.warn("Statistik disembunyikan: jumlah bulanan " + all.toFixed(2) + " tidak sama dengan KUTIPAN " + KUTIPAN); return; }
+  if(box.hidden){ ksCop(); if(all > 0) console.warn("Statistik disembunyikan: jumlah bulanan " + all.toFixed(2) + " tidak sama dengan KUTIPAN " + KUTIPAN); return; }
   var names = en ? ["Individuals","Corporate","NGOs"] : ["Individu","Korporat","NGO"], cls = ["ks-i","ks-k","ks-n"];
   var ada = [0,1,2].filter(function(i){ return tot[i] > 0; });
   if(ada.indexOf(KS_PILIH) < 0) KS_PILIH = -1;
   var show = ada.filter(function(i){ return KS_PILIH < 0 || KS_PILIH === i; });
-  var max = Math.max.apply(null, DATA.map(function(m){ return show.reduce(function(a,i){ return a+m[i+2]; },0); })) || 1;
-  var h = (KS_CONTOH ? "<p class='ks-demo'>" + (en ? "SAMPLE DATA for design preview only. Not actual contributions." : "DATA CONTOH untuk semakan reka bentuk sahaja. Bukan angka kutipan sebenar.") + "</p>" : "") + "<h2>" + (en ? "Contribution statistics" : "Statistik kutipan") + "</h2><div class='ks-cards'>";
-  tot.forEach(function(v,i){ if(v > 0) h += "<div class='ks-card "+cls[i]+"'>"+names[i]+"<b>"+fmt(v)+"</b>"+(v/all*100).toFixed(1)+"% "+(en?"of total":"daripada kutipan")+"</div>"; });
-  h += "</div><div class='ks-filter'"+(ada.length < 2 ? " hidden style='display:none'" : "")+">";
-  [en?"All":"Semua"].concat(names).forEach(function(n,j){ if(j === 0 || tot[j-1] > 0) h += "<button type='button' data-ks='"+(j-1)+"' aria-pressed='"+(KS_PILIH===j-1)+"'>"+n+"</button>"; });
-  h += "</div><div class='ks-row'><div class='ks-box ks-trend'><h3>"+(en?"Monthly trend (RM)":"Trend bulanan (RM)")+"</h3><div class='ks-bars'>";
+  function pc(i){ return (tot[i]/all*100).toFixed(1) + "%"; }
+  function leg(i){ return "<span><i class='ks-dot "+cls[i]+"'></i>"+names[i]+" "+pc(i)+"</span>"; }
+  /* skala paksi Y: 4 selang bernombor bulat, berdasarkan jumlah bulanan tertinggi */
+  var max = Math.max.apply(null, DATA.map(function(m){ return m[2]+m[3]+m[4]; }));
+  var raw = max/4, mag = Math.pow(10, Math.floor(Math.log(raw)/Math.LN10));
+  var step = [1,2,2.5,5,10].map(function(x){ return x*mag; }).filter(function(x){ return x >= raw; })[0], top = step*4;
+  function k(v){ return v >= 1000 ? +(v/1000).toFixed(1) + "k" : String(Math.round(v)); }
+  var h = "<details"+(KS_BUKA?" open":"")+"><summary>" + ada.map(leg).join("") + "<span class='ks-more'>" + (en?"View statistics":"Lihat statistik") + "</span></summary><div class='ks-body'>";
+  if(KS_CONTOH) h += "<p class='ks-demo'>" + (en ? "SAMPLE DATA for design preview only. Not actual contributions." : "DATA CONTOH untuk semakan reka bentuk sahaja. Bukan angka kutipan sebenar.") + "</p>";
+  h += "<div class='ks-cards'>" + ada.map(function(i){ return "<div class='ks-card "+cls[i]+"'>"+names[i]+"<b>"+fmt(tot[i])+"</b>"+pc(i)+"</div>"; }).join("") + "</div>";
+  if(ada.length > 1){
+    h += "<div class='ks-filter'>";
+    [-1].concat(ada).forEach(function(i){ h += "<button type='button' data-ks='"+i+"' aria-pressed='"+(KS_PILIH===i)+"'>"+(i<0?(en?"All":"Semua"):names[i])+"</button>"; });
+    h += "</div>";
+  }
+  h += "<div class='ks-row'><div class='ks-box ks-trend'><span class='ks-h'>"+(en?"Monthly trend":"Trend bulanan")+"</span><div class='ks-plot'><div class='ks-ylab'>"+(en?"Amount (RM)":"Jumlah (RM)")+"</div><div class='ks-ticks'>";
+  for(var t=0;t<=4;t++) h += "<span style='bottom:"+(t*25)+"%'>"+k(step*t)+"</span>";
+  h += "</div><div class='ks-area'>";
+  for(t=1;t<=4;t++) h += "<i class='ks-grid' style='bottom:"+(t*25)+"%'></i>";
+  h += "<div class='ks-cols'>";
   DATA.forEach(function(m){
     var sum = show.reduce(function(a,i){ return a+m[i+2]; },0);
-    h += "<div class='ks-col'><span>"+Math.round(sum).toLocaleString("en-MY")+"</span><div class='ks-stack'>";
-    show.slice().reverse().forEach(function(i){ h += "<div class='"+cls[i]+"' style='height:"+(m[i+2]/max*170)+"px'></div>"; });
-    h += "</div><span>"+m[en?1:0]+"</span></div>";
+    h += "<div class='ks-col'><span class='ks-v'>"+k(sum)+"</span><div class='ks-stack'>";
+    show.slice().reverse().forEach(function(i){ h += "<div class='"+cls[i]+"' style='height:"+(m[i+2]/top*90)+"px'></div>"; });
+    h += "</div><span class='ks-m'>"+m[en?1:0].split(" ")[0]+"</span></div>";
   });
   var a = tot[0]/all*100, b = a + tot[1]/all*100;
-  h += "</div></div><div class='ks-box ks-pie'><h3>"+(en?"By source":"Pecahan sumber")+"</h3><div class='ks-donut' aria-hidden='true' style='background:conic-gradient(#D4AF37 0 "+a+"%,#0F7A52 "+a+"% "+b+"%,#EEF1F2 "+b+"% 100%)'></div><div class='ks-leg'>";
-  tot.forEach(function(v,i){ if(v > 0) h += "<span><i class='"+cls[i]+"'></i>"+names[i]+" "+(v/all*100).toFixed(1)+"%</span>"; });
-  box.innerHTML = h + "</div></div></div>";
+  var years = DATA.map(function(m){ return m[0].split(" ")[1]; }).filter(function(y,i,l){ return l.indexOf(y) === i; }).join("–");
+  h += "</div></div></div><div class='ks-xlab'>"+(en?"Month":"Bulan")+" ("+years+")</div></div><div class='ks-box ks-pie'><span class='ks-h'>"+(en?"By source":"Pecahan sumber")+"</span><div class='ks-donut' aria-hidden='true' style='background:conic-gradient(#D4AF37 0 "+a+"%,#0F7A52 "+a+"% "+b+"%,#EEF1F2 "+b+"% 100%)'></div><div>"+ada.map(leg).join("<br>")+"</div></div></div></div></details>";
+  box.innerHTML = h;
+  box.querySelector("details").addEventListener("toggle", function(){ KS_BUKA = this.open; });
   box.querySelectorAll("[data-ks]").forEach(function(btn){
-    btn.addEventListener("click", function(){ KS_PILIH = +btn.getAttribute("data-ks"); renderStats(); box.querySelector("[data-ks='"+KS_PILIH+"']").focus(); });
+    btn.addEventListener("click", function(){ KS_BUKA = true; KS_PILIH = +btn.getAttribute("data-ks"); renderStats(); box.querySelector("[data-ks='"+KS_PILIH+"']").focus(); });
   });
+  ksCop();
 }
 function renderCost(){
   var body = document.getElementById("costBody");
