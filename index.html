@@ -625,7 +625,7 @@ footer h4{margin:0 0 12px;font-size:13px;letter-spacing:.14em;text-transform:upp
       <div class="card status" style="grid-column:1/-1">
         <span class="pill" data-en="Updated">Dikemas kini</span>
         <h3 data-en="Total Contributions Collected">Jumlah Kutipan</h3>
-        <p id="fundCard" data-en="Latest contributions: RM28,221.87 of RM30,952,400 needed (as at 24 Nov 2026).">Kutipan terkini: RM28,221.87 daripada RM30,952,400 diperlukan (setakat 24 Nov 2026).</p>
+        <p id="fundCard" data-en="Latest contributions: RM33,342.64 of RM30,952,400 needed (as at 3 Dec 2026).">Kutipan terkini: RM33,342.64 daripada RM30,952,400 diperlukan (setakat 3 Dis 2026).</p>
       </div>
     </div>
   </div>
@@ -741,7 +741,7 @@ function fmt(n){ return "RM" + n.toLocaleString("en-US", {minimumFractionDigits:
 
 
 /* Kutipan terkini: kemas kini dua nilai ini sahaja (RM, nombor). null = belum dimuktamadkan. */
-var KUTIPAN = 28221.87, KUTIPAN_TARIKH = ["24 Nov 2026","24 Nov 2026"];
+var KUTIPAN = 33342.64, KUTIPAN_TARIKH = ["3 Dis 2026","3 Dec 2026"];
 function renderFund(){
   var en = LANG === "en", T = JUMLAH, K = KUTIPAN;
   var now = document.getElementById("fundNow");
