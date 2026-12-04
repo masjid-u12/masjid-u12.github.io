@@ -434,6 +434,18 @@ footer h4{margin:0 0 12px;font-size:13px;letter-spacing:.14em;text-transform:upp
   .ks-pie{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:18px;text-align:left;line-height:1.9}
   .ks-pie .ks-h{width:100%;text-align:center}
 }
+/* Kad pautan ke App Masjid U12 */
+.appk{position:relative;z-index:2;overflow:hidden;margin:-14px 0 28px;padding:12px 16px;border:1px solid rgba(212,175,55,.7);border-radius:var(--radius);background:#222E36;color:#fff;display:flex;align-items:center;gap:14px}
+.appk::after{content:"";position:absolute;top:0;bottom:0;right:0;width:45%;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2744%27%20height%3D%2744%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23D4AF37%27%20stroke-width%3D%271%27%3E%3Crect%20x%3D%2711%27%20y%3D%2711%27%20width%3D%2722%27%20height%3D%2722%27/%3E%3Crect%20x%3D%2711%27%20y%3D%2711%27%20width%3D%2722%27%20height%3D%2722%27%20transform%3D%27rotate%2845%2022%2022%29%27/%3E%3Cpath%20d%3D%27M0%2022H6.5M37.5%2022H44M22%200V6.5M22%2037.5V44%27/%3E%3C/g%3E%3C/svg%3E") right center;opacity:.13;pointer-events:none}
+.appk>*{position:relative;z-index:1}
+.appk .appk-logo{flex:none;width:62px;height:70px;border:1px solid var(--gold-bright);border-radius:31px 31px 9px 9px;background:#222E36;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;box-sizing:border-box}
+.appk .appk-logo i{display:block;width:46px;height:44px;overflow:hidden}
+.appk .appk-logo img{display:block;width:46px;height:auto;max-width:none}
+.appk .appk-info{flex:1;min-width:0}
+.appk .appk-t{margin:0;text-align:left;line-height:1.35;font:700 16px var(--head)}
+.appk .appk-soon{display:block;margin-top:5px;font:700 11px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-bright)}
+.appk .appk-go{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold-bright);color:#E9D7A0;display:flex;align-items:center;justify-content:center;font-size:18px;text-decoration:none;background:#222E36}
+.appk .appk-go[aria-disabled="true"]{opacity:.55;cursor:default}
 </style>
 </head>
 <body>
@@ -486,6 +498,14 @@ footer h4{margin:0 0 12px;font-size:13px;letter-spacing:.14em;text-transform:upp
       <img class="cop-lhdn" src="img/cop-lhdn-masjid-u12.png" width="86" height="86" alt="Cop pengecualian cukai LHDN, rujukan LHDN.AG.600-20/4/11.0003, sah 1 Mei 2026 hingga 30 April 2031, Masjid U12" loading="lazy">
       <div class="ks" id="ks" hidden></div>
     </section>
+    <!-- App Masjid U12: apabila app siap, tukar <span class="appk-go" ...> kepada <a class="appk-go" href="ALAMAT-APP" target="_blank" rel="noopener" aria-label="Buka App Masjid U12">↗</a>, dan buang baris "Akan datang" -->
+    <aside class="appk" id="app-masjid" aria-labelledby="appkt">
+      <span class="appk-logo"><i><img src="img/logo-v2.png" alt="" width="46" height="58"></i></span>
+      <div class="appk-info">
+        <p class="appk-t"><span id="appkt" data-en="Masjid U12 App">App Masjid U12</span><span class="appk-soon" data-en="Coming soon">Akan datang</span></p>
+      </div>
+      <span class="appk-go" aria-disabled="true"><span aria-hidden="true">↗</span></span>
+    </aside>
     <p class="eyebrow" data-en="Proposed Construction">Cadangan Pembinaan</p>
     <h1>Masjid <span>U12</span> Cahaya Alam</h1>
     <p class="tagline" data-en="Building the House of Allah, Uniting the Ummah">Membina Rumah Allah, Menyatukan Ummah</p>
