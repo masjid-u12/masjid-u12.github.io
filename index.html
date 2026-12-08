@@ -434,6 +434,19 @@ footer h4{margin:0 0 12px;font-size:13px;letter-spacing:.14em;text-transform:upp
   .ks-pie{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:18px;text-align:left;line-height:1.9}
   .ks-pie .ks-h{width:100%;text-align:center}
 }
+.ks button.ks-col{border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:4px 4px 0 0}
+.ks button.ks-col:hover{background:rgba(255,255,255,.08)}
+.ks button.ks-col[aria-pressed="true"]{background:rgba(212,175,55,.25)}
+.ks-stack>span{display:block}
+.ks .ks-hint{margin:8px 0 0;text-align:center;font-size:12px;color:#E9D7A0}
+.ks-info{margin-top:10px;border-top:1px solid rgba(212,175,55,.5);padding-top:8px;font-size:13px}
+.ks-ih{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--head)}
+.ks-ih button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #D4AF37;background:transparent;color:#fff;font:700 12px var(--body);cursor:pointer}
+.ks-info table{width:100%;border-collapse:collapse}
+.ks-info td{padding:6px 0;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.14)}
+.ks-info td+td{text-align:right;white-space:nowrap;padding-left:8px;font-weight:700}
+.ks-info small{display:block;font-size:11px;font-weight:400;color:#D8D2BD}
+.ks-info tfoot td{border-bottom:0;font-weight:700}
 /* Kad pautan ke App Masjid U12 */
 .appk{position:relative;z-index:2;overflow:hidden;margin:-14px 0 28px;padding:12px 16px;border:1px solid rgba(212,175,55,.7);border-radius:var(--radius);background:#222E36;color:#fff;display:flex;align-items:center;gap:14px}
 .appk::after{content:"";position:absolute;top:0;bottom:0;right:0;width:45%;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2744%27%20height%3D%2744%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23D4AF37%27%20stroke-width%3D%271%27%3E%3Crect%20x%3D%2711%27%20y%3D%2711%27%20width%3D%2722%27%20height%3D%2722%27/%3E%3Crect%20x%3D%2711%27%20y%3D%2711%27%20width%3D%2722%27%20height%3D%2722%27%20transform%3D%27rotate%2845%2022%2022%29%27/%3E%3Cpath%20d%3D%27M0%2022H6.5M37.5%2022H44M22%200V6.5M22%2037.5V44%27/%3E%3C/g%3E%3C/svg%3E") right center;opacity:.13;pointer-events:none}
@@ -831,7 +844,7 @@ function fmt(n){ return "RM" + n.toLocaleString("en-US", {minimumFractionDigits:
 
 
 /* Kutipan terkini: kemas kini dua nilai ini sahaja (RM, nombor). null = belum dimuktamadkan. */
-var KUTIPAN = 33342.64, KUTIPAN_TARIKH = ["3 Dis 2026","3 Dec 2026"];
+var KUTIPAN = 34365.64, KUTIPAN_TARIKH = ["7 Dis 2026","7 Dec 2026"];
 function renderFund(){
   var en = LANG === "en", T = JUMLAH, K = KUTIPAN;
   var now = document.getElementById("fundNow");
@@ -852,28 +865,26 @@ function renderFund(){
   bar.setAttribute("aria-valuenow", String(Math.round(p)));
   requestAnimationFrame(function(){ fill.style.width = Math.max(p, 1.5) + "%"; });
 }
-/* Statistik kutipan bulanan. Isi satu baris bagi setiap bulan:
-   ["Nov 2026", "Nov 2026", individu, korporat/NGO, kerajaan]   (label BM, label EN, RM)
-   Blok statistik kekal TERSEMBUNYI selagi senarai kosong atau jumlahnya tidak sama dengan KUTIPAN. */
+/* Statistik kutipan bulanan (sumber: penyata Bank Islam, 1 Jun - 7 Dis 2026). Satu baris bagi setiap bulan:
+   [label BM, label EN, individu, korporat/NGO, kerajaan, [[RM, transaksi] DuitNow QR, DuitNow Transfer, lain-lain]]
+   SEMENTARA: semua kutipan diletakkan di bawah Individu sehingga disahkan oleh bendahari.
+   "Lain-lain" = pindahan bank lain; Nov termasuk keuntungan bank RM2.31.
+   Blok statistik kekal TERSEMBUNYI jika jumlah semua baris tidak sama dengan KUTIPAN. */
 var BULANAN = [
+  ["Jan 2026","Jan 2026",0.0,0,0,[[0.0,0],[0.0,0],[0.0,0]]],
+  ["Feb 2026","Feb 2026",0.0,0,0,[[0.0,0],[0.0,0],[0.0,0]]],
+  ["Mac 2026","Mar 2026",0.0,0,0,[[0.0,0],[0.0,0],[0.0,0]]],
+  ["Apr 2026","Apr 2026",0.0,0,0,[[0.0,0],[0.0,0],[0.0,0]]],
+  ["Mei 2026","May 2026",0.0,0,0,[[0.0,0],[0.0,0],[0.0,0]]],
+  ["Jun 2026","Jun 2026",5415.0,0,0,[[3310.0,64],[2055.0,5],[50.0,1]]],
+  ["Jul 2026","Jul 2026",5278.0,0,0,[[4778.0,95],[470.0,6],[30.0,1]]],
+  ["Ogos 2026","Aug 2026",4378.0,0,0,[[4148.0,85],[220.0,9],[10.0,1]]],
+  ["Sep 2026","Sep 2026",4001.0,0,0,[[3951.0,78],[50.0,1],[0.0,0]]],
+  ["Okt 2026","Oct 2026",5908.0,0,0,[[5618.0,106],[290.0,5],[0.0,0]]],
+  ["Nov 2026","Nov 2026",7972.64,0,0,[[6646.33,158],[1274.0,11],[52.31,6]]],
+  ["Dis 2026","Dec 2026",1413.0,0,0,[[1393.0,57],[20.0,2],[0.0,0]]]
 ];
-/* DATA CONTOH untuk semak reka bentuk sahaja (bukan angka sebenar).
-   Hanya dipaparkan jika alamat laman diakhiri ?contoh=1 dan BULANAN masih kosong. */
-var CONTOH = [
-  ["Jan 2026","Jan 2026",800,300,100],
-  ["Feb 2026","Feb 2026",900,300,100],
-  ["Mac 2026","Mar 2026",1100,400,200],
-  ["Apr 2026","Apr 2026",1200,500,200],
-  ["Mei 2026","May 2026",1400,500,200],
-  ["Jun 2026","Jun 2026",1600,600,300],
-  ["Jul 2026","Jul 2026",1800,700,300],
-  ["Ogos 2026","Aug 2026",2000,800,400],
-  ["Sep 2026","Sep 2026",2300,900,400],
-  ["Okt 2026","Oct 2026",2900,1000,600],
-  ["Nov 2026","Nov 2026",3500,1000,700],
-  ["Dis 2026","Dec 2026",1842.64,1000,500]
-];
-var KS_CONTOH = !BULANAN.length && /[?&]contoh=1(&|$)/.test(location.search);
+var KS_BULAN = -1;
 var KS_PILIH = -1, KS_BUKA = false;
 function ksCop(){
   var f = document.getElementById("kutipan"), k = document.getElementById("ks");
@@ -882,13 +893,13 @@ function ksCop(){
 window.addEventListener("resize", ksCop);
 function renderStats(){
   var box = document.getElementById("ks"), en = LANG === "en";
-  var DATA = KS_CONTOH ? CONTOH : BULANAN, tot = [0,0,0];
+  var DATA = BULANAN, tot = [0,0,0];
   DATA.forEach(function(m){ for(var i=0;i<3;i++) tot[i] += m[i+2]; });
   var all = tot[0]+tot[1]+tot[2];
   box.hidden = !(all > 0 && Math.abs(all - KUTIPAN) < 0.005);
   if(box.hidden){ ksCop(); if(all > 0) console.warn("Statistik disembunyikan: jumlah bulanan " + all.toFixed(2) + " tidak sama dengan KUTIPAN " + KUTIPAN); return; }
   var names = en ? ["Individuals","Corporate / NGO","Government"] : ["Individu","Korporat / NGO","Kerajaan"], cls = ["ks-i","ks-k","ks-n"];
-  var ada = [0,1,2].filter(function(i){ return tot[i] > 0; });
+  var ada = [0,1,2];
   if(ada.indexOf(KS_PILIH) < 0) KS_PILIH = -1;
   var show = ada.filter(function(i){ return KS_PILIH < 0 || KS_PILIH === i; });
   function pc(i){ return (tot[i]/all*100).toFixed(1) + "%"; }
@@ -899,7 +910,6 @@ function renderStats(){
   var step = [1,2,2.5,5,10].map(function(x){ return x*mag; }).filter(function(x){ return x >= raw; })[0], top = step*4;
   function k(v){ return v >= 1000 ? +(v/1000).toFixed(1) + "k" : String(Math.round(v)); }
   var h = "<details"+(KS_BUKA?" open":"")+"><summary>" + ada.map(leg).join("") + "<span class='ks-more'>" + (en?"View statistics":"Lihat statistik") + "</span></summary><div class='ks-body'>";
-  if(KS_CONTOH) h += "<p class='ks-demo'>" + (en ? "SAMPLE DATA for design preview only. Not actual contributions." : "DATA CONTOH untuk semakan reka bentuk sahaja. Bukan angka kutipan sebenar.") + "</p>";
   h += "<div class='ks-cards'>" + ada.map(function(i){ return "<div class='ks-card "+cls[i]+"'><span class='ks-nama'>"+names[i]+"</span><b>"+fmt(tot[i])+"</b><span class='ks-pc'>"+pc(i)+"</span></div>"; }).join("") + "</div>";
   if(ada.length > 1){
     h += "<div class='ks-filter'>";
@@ -913,15 +923,32 @@ function renderStats(){
   h += "<div class='ks-cols'>";
   DATA.forEach(function(m){
     var sum = show.reduce(function(a,i){ return a+m[i+2]; },0);
-    h += "<div class='ks-col'><span class='ks-v'>"+k(sum)+"</span><div class='ks-stack'>";
-    show.slice().reverse().forEach(function(i){ h += "<div class='"+cls[i]+"' style='height:"+(m[i+2]/top*90)+"px'></div>"; });
-    h += "</div><span class='ks-m'>"+m[en?1:0].split(" ")[0]+"</span></div>";
+    var j = DATA.indexOf(m), ada1 = m[2]+m[3]+m[4] > 0;
+    h += (ada1 ? "<button type='button' data-bulan='"+j+"' aria-pressed='"+(KS_BULAN===j)+"' aria-label='"+m[en?1:0]+": "+fmt(sum)+"' class='ks-col'>" : "<div class='ks-col'>") + "<span class='ks-v'>"+(ada1?k(sum):"")+"</span><span class='ks-stack'>";
+    show.slice().reverse().forEach(function(i){ h += "<span class='"+cls[i]+"' style='height:"+(m[i+2]/top*90)+"px'></span>"; });
+    h += "</span><span class='ks-m'>"+m[en?1:0].split(" ")[0]+"</span>" + (ada1 ? "</button>" : "</div>");
   });
   var a = tot[0]/all*100, b = a + tot[1]/all*100;
   var years = DATA.map(function(m){ return m[0].split(" ")[1]; }).filter(function(y,i,l){ return l.indexOf(y) === i; }).join("–");
-  h += "</div></div></div><div class='ks-xlab'>"+(en?"Month":"Bulan")+" ("+years+")</div></div><div class='ks-box ks-pie'><span class='ks-h'>"+(en?"By source":"Pecahan sumber")+"</span><div class='ks-donut' aria-hidden='true' style='background:conic-gradient(#D4AF37 0 "+a+"%,#0F7A52 "+a+"% "+b+"%,#EEF1F2 "+b+"% 100%)'></div><div>"+ada.map(leg).join("<br>")+"</div></div></div></div></details>";
+  var info = "<p class='ks-hint'>"+(en?"Tap a month’s bar to see its payment details.":"Tekan bar mana-mana bulan untuk lihat butiran bayaran.")+"</p>";
+  if(KS_BULAN >= 0){
+    var m = DATA[KS_BULAN], jb = m[2]+m[3]+m[4], n = m[5][0][1]+m[5][1][1]+m[5][2][1];
+    var cara = ["DuitNow QR","DuitNow Transfer",en?"Others":"Lain-lain"];
+    info = "<div class='ks-info'><div class='ks-ih'><b>"+(en?"Payments, ":"Bayaran ")+m[en?1:0]+(KS_BULAN===11?" (1–7)":"")+"</b><button type='button' data-bulan='-1'>"+(en?"Close":"Tutup")+"</button></div><table><tbody>";
+    m[5].forEach(function(c,i){ if(c[1]) info += "<tr><td>"+cara[i]+"<small>"+c[1]+(en?" transactions":" transaksi")+(i===2 && KS_BULAN===10 ? (en?", incl. bank profit RM2.31":", termasuk keuntungan bank RM2.31") : "")+"</small></td><td>"+fmt(c[0])+"<small>"+(c[0]/jb*100).toFixed(1)+"%</small></td></tr>"; });
+    info += "</tbody><tfoot><tr><td>"+(en?"Total":"Jumlah")+"<small>"+n+(en?" transactions":" transaksi")+"</small></td><td>"+fmt(jb)+"<small>"+(jb/all*100).toFixed(1)+(en?"% of all collections":"% daripada kutipan")+"</small></td></tr></tfoot></table></div>";
+  }
+  h += "</div></div></div><div class='ks-xlab'>"+(en?"Month":"Bulan")+" ("+years+")</div><div aria-live='polite'>"+info+"</div></div><div class='ks-box ks-pie'><span class='ks-h'>"+(en?"By source":"Pecahan sumber")+"</span><div class='ks-donut' aria-hidden='true' style='background:conic-gradient(#D4AF37 0 "+a+"%,#0F7A52 "+a+"% "+b+"%,#EEF1F2 "+b+"% 100%)'></div><div>"+ada.map(leg).join("<br>")+"</div></div></div></div></details>";
   box.innerHTML = h;
   box.querySelector("details").addEventListener("toggle", function(){ KS_BUKA = this.open; });
+  box.querySelectorAll("[data-bulan]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var j = +btn.getAttribute("data-bulan"), lama = KS_BULAN;
+      KS_BUKA = true; KS_BULAN = j === lama ? -1 : j; renderStats();
+      var f = box.querySelector(".ks-col[data-bulan='"+(j < 0 ? lama : j)+"']");
+      if(f) f.focus({preventScroll:true});
+    });
+  });
   box.querySelectorAll("[data-ks]").forEach(function(btn){
     btn.addEventListener("click", function(){ KS_BUKA = true; KS_PILIH = +btn.getAttribute("data-ks"); renderStats(); box.querySelector("[data-ks='"+KS_PILIH+"']").focus(); });
   });
